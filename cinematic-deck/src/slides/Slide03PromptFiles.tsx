@@ -1,6 +1,6 @@
 /**
  * Slide 03 — Prompt Files
- * Hero: .github/prompts/create-readme.prompt.md (real GitHub Copilot example)
+ * Hero: .github/prompts/review-code.prompt.md (real GitHub Copilot example)
  * Layout: hero file card (left) · interaction panel (right)
  * GSAP lives in effects/slide03.ts — nothing animates inline here.
  */
@@ -46,31 +46,29 @@ const mono: CSSProperties = {
 
 /* ── Prompt file content ────────────────────────────────────────────────── */
 const YAML_LINES = [
-  { text: '---',                                     dim: true  },
-  { text: 'mode: agent',                             dim: false },
-  { text: 'description: Generate comprehensive',     dim: false },
-  { text: '             README files',               dim: false },
-  { text: '---',                                     dim: true  },
+  { text: '---',                                        dim: true  },
+  { text: 'mode: agent',                                dim: false },
+  { text: 'description: Perform comprehensive',         dim: false },
+  { text: '             code reviews',                  dim: false },
+  { text: '---',                                        dim: true  },
 ]
 
 type ContentLine = { text: string; bullet: boolean; heading: boolean }
 const CONTENT_LINES: ContentLine[] = [
-  { text: 'Create a README for my project.',  bullet: false, heading: false },
-  { text: '',                                 bullet: false, heading: false },
-  { text: 'Include:',                         bullet: false, heading: true  },
-  { text: 'Project overview',                 bullet: true,  heading: false },
-  { text: 'Installation',                     bullet: true,  heading: false },
-  { text: 'Usage',                            bullet: true,  heading: false },
-  { text: 'Features',                         bullet: true,  heading: false },
-  { text: 'Configuration',                    bullet: true,  heading: false },
-  { text: 'Contributing',                     bullet: true,  heading: false },
-  { text: 'License',                          bullet: true,  heading: false },
+  { text: 'Review this code for issues.',   bullet: false, heading: false },
+  { text: '',                               bullet: false, heading: false },
+  { text: 'Analyze:',                       bullet: false, heading: true  },
+  { text: 'Security vulnerabilities',       bullet: true,  heading: false },
+  { text: 'Performance & efficiency',       bullet: true,  heading: false },
+  { text: 'Code quality',                   bullet: true,  heading: false },
+  { text: 'Architecture & design',          bullet: true,  heading: false },
+  { text: 'Testing & documentation',        bullet: true,  heading: false },
 ]
 
 const CHECKS = [
-  'README generated',
-  'Standardized structure',
-  'Reusable by entire team',
+  'Critical issues flagged',
+  'Structured feedback report',
+  'Reusable across codebase',
 ]
 
 /* ── Component ─────────────────────────────────────────────────────────── */
@@ -265,7 +263,7 @@ export function Slide03PromptFiles({ isActive = false }: { isActive?: boolean })
                   textTransform:        'lowercase',
                 }}
               >
-                create-readme.prompt.md
+                review-code.prompt.md
               </div>
             </div>
           </div>
@@ -386,7 +384,7 @@ export function Slide03PromptFiles({ isActive = false }: { isActive?: boolean })
                   textShadow:  `0 0 22px rgba(${GOLD_RGB},0.38)`,
                 }}
               >
-                /create-readme
+                /review-code
               </span>
               {/* Light sweep */}
               <div

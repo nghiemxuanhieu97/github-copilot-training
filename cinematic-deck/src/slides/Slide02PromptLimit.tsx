@@ -41,21 +41,21 @@ const glassCard: CSSProperties = {
 
 const promptCards = [
   {
-    lines: ['Use Spring Boot', 'Use DTO', 'Explain in Vietnamese'],
+    lines: ['Review for security', 'Check input validation', 'Flag injection risks'],
     width: '96%',
     minHeight: 'clamp(78px, 9.2vh, 108px)',
     rotate: '-2deg',
     glow: 0.13,
   },
   {
-    lines: ['Use Spring Boot', 'Use DTO', 'Follow Team Convention'],
+    lines: ['Review performance', 'Find memory leaks', 'Check algorithm complexity'],
     width: '100%',
     minHeight: 'clamp(88px, 10vh, 118px)',
     rotate: '0deg',
     glow: 0.18,
   },
   {
-    lines: ['Use Spring Boot', 'Use DTO', 'Return Markdown'],
+    lines: ['Review code quality', 'Check naming standards', 'Find duplications'],
     width: '94%',
     minHeight: 'clamp(76px, 8.8vh, 104px)',
     rotate: '2deg',
@@ -225,7 +225,7 @@ function ReusablePromptFile() {
                 textTransform: 'lowercase',
               }}
             >
-              @backend.prompt.md
+              @review-code.prompt.md
             </div>
             <div
               style={{
@@ -270,12 +270,12 @@ function ReusablePromptFile() {
               textTransform: 'uppercase',
             }}
           >
-            Create User API
+            Review UserService.java
           </div>
         </div>
 
         <div style={{ display: 'grid', gap: 10 }}>
-          {['Context reused', 'Team standard applied', 'Output format consistent'].map(item => (
+          {['Security checked', 'Performance analyzed', 'Quality assessed'].map(item => (
             <div
               key={item}
               data-s02-check
@@ -433,7 +433,7 @@ export function Slide02PromptLimit({ isActive = false }: { isActive?: boolean })
               marginBottom: 16,
             }}
           >
-            Repeated Prompting
+            Repeated Review Requests
           </div>
           <div style={{ display: 'grid', gap: 13 }}>
             {[1, 2, 3].map(index => (
