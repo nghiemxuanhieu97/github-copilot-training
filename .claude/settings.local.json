@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh repo *)",
+      "WebFetch(domain:github.com)",
+      "Bash(npm install *)",
+      "Bash(uipro init *)",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"cinematic presentation immersive dark motion-driven\" --design-system -p \"Cinematic Deck\")",
+      "Bash(npm create *)",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/gsap/package.json'\\).version\\)\")",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/tailwindcss/package.json'\\).version\\)\")",
+      "Bash(exist src\\\\App.css del src\\\\App.css)",
+      "Bash(exist src\\\\assets\\\\react.svg del src\\\\assets\\\\react.svg)",
+      "Bash(npx tsc *)",
+      "Bash(npx vite *)",
+      "Skill(run)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173/)",
+      "Bash(node *)",
+      "Bash(npx playwright *)",
+      "Bash(npm root *)",
+      "Bash(Start-Sleep -Seconds 3)",
+      "Bash(netstat -ano)",
+      "Bash(where playwright *)"
+    ]
+  }
+}
