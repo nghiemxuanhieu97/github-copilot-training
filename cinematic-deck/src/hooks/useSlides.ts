@@ -15,7 +15,7 @@ interface SlidesAPI {
 export function useSlides(total: number): SlidesAPI {
   const [currentIndex, setCurrentIndex] = useState(() => {
     const hash   = window.location.hash.match(/^#slide-(\d+)$/)
-    const parsed = hash ? parseInt(hash[1], 10) : 0
+    const parsed = hash ? parseInt(hash[1], 10) - 1 : 0   // hash is 1-based, index is 0-based
     return Math.min(Math.max(parsed, 0), total - 1)
   })
 
@@ -24,7 +24,7 @@ export function useSlides(total: number): SlidesAPI {
 
   // Keep URL hash in sync
   useEffect(() => {
-    window.location.hash = `#slide-${currentIndex}`
+    window.location.hash = `#slide-${currentIndex + 1}`  // 1-based in URL
   }, [currentIndex])
 
   // Browser back/forward support
@@ -32,7 +32,7 @@ export function useSlides(total: number): SlidesAPI {
     const onHashChange = () => {
       const hash = window.location.hash.match(/^#slide-(\d+)$/)
       if (!hash) return
-      const next = Math.min(Math.max(parseInt(hash[1], 10), 0), total - 1)
+      const next = Math.min(Math.max(parseInt(hash[1], 10) - 1, 0), total - 1)  // 1-based → 0-based
       directionRef.current = next > currentIndex ? 'forward' : 'backward'
       setCurrentIndex(next)
     }

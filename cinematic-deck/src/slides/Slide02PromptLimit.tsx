@@ -334,13 +334,14 @@ function ChromeTitleLine({ children }: { children: string }) {
   )
 }
 
-export function Slide02PromptLimit() {
+export function Slide02PromptLimit({ isActive = false }: { isActive?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (!isActive) return
     const ctx = animateSlide02(containerRef.current)
     return () => ctx.revert()
-  }, [])
+  }, [isActive])
 
   return (
     <div

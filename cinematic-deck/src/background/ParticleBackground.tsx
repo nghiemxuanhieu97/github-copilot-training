@@ -12,7 +12,7 @@ interface Particle {
   color: string
 }
 
-const COLORS = ['#FFD700', '#D4AF37', '#B8860B', '#FFFFFF', '#525252']
+const COLORS = ['#FFC34A', '#D78D0E', '#F7B72E', '#FFFFFF', '#525252']
 
 function mkParticle(w: number, h: number): Particle {
   return {

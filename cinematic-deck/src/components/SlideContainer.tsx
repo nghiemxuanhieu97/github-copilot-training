@@ -2,7 +2,7 @@
  * Deck orchestrator — renders all slides, drives transitions, wires navigation.
  * GSAP transition logic is delegated to effects/transitions.ts (architecture rule).
  */
-import { useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { gsap } from '../utils/gsap'
 import { executeSlideTransition, hideSlide } from '../effects/transitions'
 import { useSlides } from '../hooks/useSlides'
@@ -26,14 +26,14 @@ export function SlideContainer({ slides }: Props) {
   const prevIndexRef = useRef(currentIndex)
   const tlRef        = useRef<gsap.core.Timeline | null>(null)
 
-  // Set initial visibility — only slide 0 is visible on mount
+  // Set initial visibility — show whichever slide the URL hash resolved to
   useEffect(() => {
     slideRefs.current.forEach((el, i) => {
       if (!el) return
       gsap.set(el, {
-        x:          i === 0 ? '0%'     : '100%',
-        visibility: i === 0 ? 'visible': 'hidden',
-        zIndex:     i === 0 ? 10       : 0,
+        x:          i === currentIndex ? '0%'     : '100%',
+        visibility: i === currentIndex ? 'visible': 'hidden',
+        zIndex:     i === currentIndex ? 10       : 0,
       })
     })
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -63,7 +63,7 @@ export function SlideContainer({ slides }: Props) {
       style={{ background: 'var(--deck-bg)' }}
     >
       {slides.map((slide, i) => {
-        const SlideComponent = slide.component
+        const SlideComponent = slide.component as React.ComponentType<{ isActive?: boolean }>
         return (
           <div
             key={slide.id}
@@ -73,7 +73,7 @@ export function SlideContainer({ slides }: Props) {
             aria-label={`${slide.number} — ${slide.title}`}
             aria-hidden={i !== currentIndex}
           >
-            <SlideComponent />
+            <SlideComponent isActive={i === currentIndex} />
           </div>
         )
       })}

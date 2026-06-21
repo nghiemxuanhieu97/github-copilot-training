@@ -135,13 +135,14 @@ const CHROME_BASE: CSSProperties = {
 }
 
 /* ── Component ─────────────────────────────────────────────────────────── */
-export function Slide01PromptRecap() {
+export function Slide01PromptRecap({ isActive = false }: { isActive?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (!isActive) return
     const ctx = animateSlide01(containerRef.current)
     return () => ctx.revert()
-  }, [])
+  }, [isActive])
 
   return (
     <div
