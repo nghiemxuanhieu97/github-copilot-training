@@ -141,16 +141,6 @@ export function animateSlide02(container: HTMLElement | null) {
       delay: 3.1,
     })
 
-    gsap.to(q('[data-s02-orb]'), {
-      opacity: 0.56,
-      scale: 1.08,
-      duration: 3.4,
-      yoyo: true,
-      repeat: -1,
-      ease: 'sine.inOut',
-      delay: 3.1,
-    })
-
     gsap.fromTo(
       q('[data-s02-neq-sweep]'),
       { x: '-130%' },

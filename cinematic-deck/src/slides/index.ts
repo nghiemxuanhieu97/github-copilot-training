@@ -11,9 +11,8 @@ import { Slide04InstructionFiles }from './Slide04InstructionFiles'
 import { Slide05AgentBuild }      from './Slide05AgentBuild'
 import { Slide06AgentTools }      from './Slide06AgentTools'
 import { Slide07MCPFromScratch }  from './Slide07MCPFromScratch'
-import { Slide08MCPDemo }         from './Slide08MCPDemo'
-import { Slide09FinalWorkflow }   from './Slide09FinalWorkflow'
-import { Slide10QnA }             from './Slide10QnA'
+import { Slide08FinalWorkflow }   from './Slide08FinalWorkflow'
+import { Slide09QnA }             from './Slide09QnA'
 
 export const slides: SlideConfig[] = [
   { id: 'slide-01', number: '01', title: 'Prompt Engineering Recap', component: Slide01PromptRecap      },
@@ -23,7 +22,6 @@ export const slides: SlideConfig[] = [
   { id: 'slide-05', number: '05', title: 'Agent From Scratch',       component: Slide05AgentBuild       },
   { id: 'slide-06', number: '06', title: 'Agent Tools & Workflow',   component: Slide06AgentTools       },
   { id: 'slide-07', number: '07', title: 'MCP From Scratch',         component: Slide07MCPFromScratch   },
-  { id: 'slide-08', number: '08', title: 'MCP Demo Flow',            component: Slide08MCPDemo          },
-  { id: 'slide-09', number: '09', title: 'Final Workflow',           component: Slide09FinalWorkflow    },
-  { id: 'slide-10', number: '10', title: 'Q&A',                      component: Slide10QnA             },
+  { id: 'slide-08', number: '08', title: 'Final Workflow',           component: Slide08FinalWorkflow    },
+  { id: 'slide-09', number: '09', title: 'Q&A',                      component: Slide09QnA             },
 ]

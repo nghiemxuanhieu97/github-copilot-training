@@ -485,22 +485,8 @@ export function Slide02PromptLimit({ isActive = false }: { isActive?: boolean })
               display: 'grid',
               placeItems: 'center',
               borderRadius: '50%',
-              border: `1px solid rgba(${ACCENT_RGB},0.46)`,
-              background: `radial-gradient(circle, rgba(${GOLD_RGB},0.18), rgba(0,0,0,0.44) 68%)`,
-              boxShadow: `0 0 68px rgba(${GOLD_RGB},0.24), inset 0 0 24px rgba(${GOLD_RGB},0.08)`,
             }}
           >
-            <div
-              data-s02-orb
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                inset: '-28%',
-                borderRadius: '50%',
-                background: `radial-gradient(circle, rgba(${GOLD_RGB},0.30), rgba(${GOLD_RGB},0.08) 38%, transparent 68%)`,
-                filter: 'blur(18px)',
-              }}
-            />
             <span
               data-s02-neq
               style={{

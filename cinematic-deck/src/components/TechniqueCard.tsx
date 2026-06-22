@@ -52,7 +52,7 @@ export function TechniqueCard({ name, description, icon }: Props) {
         <div
           style={{
             fontFamily:    'var(--font-display)',
-            fontSize:      'clamp(9.75px, 1.05vmin, 12.25px)',
+            fontSize:      'clamp(11.75px, 1.55vmin, 15px)',
             fontWeight:    700,
             letterSpacing: '0.07em',
             color:         'var(--gold-500)',
@@ -68,7 +68,7 @@ export function TechniqueCard({ name, description, icon }: Props) {
         <div
           style={{
             fontFamily: 'var(--font-body)',
-            fontSize:   'clamp(10.5px, 1.12vmin, 13px)',
+            fontSize:   'clamp(10.5px, 1.4vmin, 13px)',
             color:      'rgba(255,255,255,0.55)',
             lineHeight: 1.45,
             overflowWrap: 'anywhere',
