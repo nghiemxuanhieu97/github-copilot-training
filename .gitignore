@@ -28,10 +28,6 @@ dist-ssr
 .env.*
 !.env.example
 
-# Screenshots (Playwright dev captures)
-*.png
-*.jpg
-*.jpeg
 
 # TypeScript build info
 *.tsbuildinfo
